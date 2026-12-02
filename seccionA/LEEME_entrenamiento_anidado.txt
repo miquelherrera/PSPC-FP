@@ -1,0 +1,40 @@
+Validación cruzada anidada del calificador de la Sección A (piloto + muestras de T0 y T1)
+
+Copia en la carpeta del pipeline (C:\ProyectosDL\PSPC_pipeline):
+- preparar_entrenamiento_anidado.py
+- entrenamiento_anidado.py
+- config_anidado.yaml
+- dataset_entrenamiento_anidado.csv
+No modifica ningún archivo existente. Usa entrenamiento_v2.py, modelo.py, config.py,
+items_metadata.py y calidad_datos.py tal como están.
+
+Paso 1 (opcional). Rehacer el archivo de datos
+El archivo dataset_entrenamiento_anidado.csv ya va incluido. Si quieres generarlo tú, con estos
+archivos en la carpeta:
+    python preparar_entrenamiento_anidado.py --piloto dataset_entrenamiento_piloto_todas.csv --t0-cuaderno Codificacion_A_muestra_T0.xlsx --t0-clave clave_muestra_A_T0_66.csv --t0-calificado t0_calificado.csv --t1-cuaderno Codificacion_A_muestra_T1.xlsx --t1-clave clave_muestra_A_T1.csv --t1-calificado t1_calificado.csv --salida dataset_entrenamiento_anidado.csv
+Debe decir: piloto 2966 respuestas de 184 aspirantes; T0 1079 de 66 (2 excluidas por texto
+distinto); T1 526 de 32; total 4571 respuestas de 279 personas, 3 de ellas en T0 y T1.
+
+Paso 2. Entrenar
+    python entrenamiento_anidado.py --config config_anidado.yaml
+Todo se guarda en la carpeta nueva modelos_anidado; el modelo actual (carpeta modelos) no se toca.
+
+Qué hace
+- Cinco particiones agrupadas por persona y equilibradas por origen y escuela (unas 37 personas
+  del piloto, 13 de T0 y 6 o 7 de T1 en cada una).
+- En cada partición, el modelo se entrena con las otras cuatro; la época se elige con una
+  quinta parte de las personas de esas cuatro, y la partición apartada solo se califica.
+- El entrenamiento de cada modelo es el de entrenamiento_v2.py, con la misma configuración.
+
+Qué genera (en modelos_anidado)
+- oof_anidado.csv: la nota del codificador y la del modelo en cada celda, con el origen
+  (piloto, T0, T1). Es el archivo que necesito para preparar las tablas del artículo.
+- modelo_beto_pspc.pt: el conjunto de los cinco modelos, que predecir_v2.py carga igual que el actual.
+- metricas_entrenamiento.json y particiones_anidado.csv.
+Al final, el registro muestra el QWK, el acuerdo exacto y adyacente, las medias y la DME por
+dimensión, por separado para el piloto, T0 y T1.
+
+Comprobación hecha aquí
+Lo ejecuté de principio a fin con un modelo diminuto y aleatorio (sin BETO) sobre 60 personas:
+cada celda se califica una sola vez fuera de partición, ninguna persona cae en dos particiones y
+cargar_ensamble lee el modelo guardado. Las cifras de esa prueba no significan nada.

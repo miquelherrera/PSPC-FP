@@ -1,0 +1,47 @@
+# Configuración de la validación cruzada anidada (piloto + muestras de T0 y T1)
+# Uso: python entrenamiento_anidado.py --config config_anidado.yaml
+
+# --- Rutas ---
+carpeta_respuestas: ./respuestas_piloto              # CSV individuales del piloto (formulario v2)
+archivo_consolidado: piloto_consolidado.csv          # lo genera consolidar_v2.py (también piloto_consolidado_crudas.csv)
+archivo_piloto: piloto_consolidado_crudas.csv        # entrada de preparar_entrenamiento_v2.py
+archivo_calificaciones: calificacion_seccionA_humana.csv  # lo genera convertir_codificacion.py
+archivo_dataset: dataset_entrenamiento_anidado.csv  # lo genera preparar_entrenamiento_anidado.py
+archivo_predicciones: piloto_calificado.csv          # no se usa en el piloto
+dir_salida: ./modelos_anidado                       # carpeta nueva: no sobrescribe el modelo actual
+dir_logs: ./logs_anidado
+
+# --- Modelo ---
+model_name: dccuchile/bert-base-spanish-wwm-uncased
+max_len: 350
+dropout_rate: 0.2
+congelar_capas: 0        # sube a 4-6 si el piloto es muy pequeño (<300 ejemplos)
+
+# --- Entrenamiento ---
+batch_size: 16
+batch_size_eval: 32
+epochs: 8                # con early stopping ya no cuesta poner un techo alto
+learning_rate: 2.0e-5    # encoder preentrenado
+learning_rate_heads: 1.0e-4  # cabezas nuevas: LR mayor
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+gradient_accumulation_steps: 1
+usar_amp: true
+usar_class_weights: true
+label_smoothing: 0.0     # 0.05-0.1 ayuda si el acuerdo entre codificadores es bajo
+
+# --- Validación ---
+n_splits: 5
+cv_completa: true        # false = 1 solo fold (rápido, pero NO es validación cruzada)
+early_stopping_patience: 3
+metrica_seleccion: qwk_macro   # qwk_macro | qwk_ponderado | f1_macro
+
+# --- Inferencia ---
+umbral_confianza: 0.60   # por debajo, la celda va a la cola de revisión humana
+decodificacion: esperada # esperada (respeta el orden 0-3) | argmax (nota más probable)
+
+# --- Calidad de datos ---
+min_caracteres_respuesta: 15
+regla_oro: completas      # completas (18/18) | validas (>=15) | todas (comprobación)
+seed: 42

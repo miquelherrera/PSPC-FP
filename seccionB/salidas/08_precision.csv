@@ -1,0 +1,3 @@
+"toma","n","theta_inf","theta_sup","intervalo_contiguo","inferior_en_borde","superior_en_borde","pct_por_debajo","pct_por_encima","informacion_maxima","theta_en_maximo","fiabilidad_marginal"
+"T0",627,-4.92,1.39,TRUE,FALSE,FALSE,0,10.207336523126,30.8761412763796,-2.15,0.917379417310354
+"T1",310,-4.99,1.24,TRUE,FALSE,FALSE,0,12.258064516129,37.6515524475355,-1.97,0.911029543405416

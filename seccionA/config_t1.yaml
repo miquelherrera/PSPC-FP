@@ -1,0 +1,46 @@
+# Configuración para T1 (calificación con el modelo ya entrenado)
+# Uso: python <script>.py --config config_t1.yaml
+
+# --- Rutas ---
+carpeta_respuestas: ./respuestas_T1                  # CSV individuales de T1, uno por cadete
+archivo_consolidado: t1_consolidado.csv              # lo genera consolidar_v2.py (también t1_consolidado_crudas.csv)
+archivo_piloto: piloto_consolidado_crudas.csv        # no se usa en T1
+archivo_calificaciones: calificacion_seccionA_humana.csv  # no se usa en T1
+archivo_dataset: dataset_entrenamiento_piloto.csv    # no se usa en T1
+archivo_predicciones: t1_calificado.csv              # resultado final de predecir_v2.py
+dir_salida: ./modelos                                # de aquí se lee el modelo entrenado
+dir_logs: ./logs
+
+# --- Modelo ---
+model_name: dccuchile/bert-base-spanish-wwm-uncased
+max_len: 350
+dropout_rate: 0.2
+congelar_capas: 0        # sube a 4-6 si el piloto es muy pequeño (<300 ejemplos)
+
+# --- Entrenamiento ---
+batch_size: 16
+batch_size_eval: 32
+epochs: 8                # con early stopping ya no cuesta poner un techo alto
+learning_rate: 2.0e-5    # encoder preentrenado
+learning_rate_heads: 1.0e-4  # cabezas nuevas: LR mayor
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+gradient_accumulation_steps: 1
+usar_amp: true
+usar_class_weights: true
+label_smoothing: 0.0     # 0.05-0.1 ayuda si el acuerdo entre codificadores es bajo
+
+# --- Validación ---
+n_splits: 5
+cv_completa: true        # false = 1 solo fold (rápido, pero NO es validación cruzada)
+early_stopping_patience: 3
+metrica_seleccion: qwk_macro   # qwk_macro | qwk_ponderado | f1_macro
+
+# --- Inferencia ---
+umbral_confianza: 0.60   # por debajo, la celda va a la cola de revisión humana
+decodificacion: esperada # esperada (respeta el orden 0-3) | argmax (nota más probable)
+
+# --- Calidad de datos ---
+min_caracteres_respuesta: 15
+seed: 42

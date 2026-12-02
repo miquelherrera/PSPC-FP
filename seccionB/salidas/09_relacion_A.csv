@@ -1,0 +1,7 @@
+"analisis","n","r","ic95_inf","ic95_sup","decision","r_corregida_atenuacion","omega_B","alfa_A"
+"Principal (Pearson)",516,0.0906889928866345,0.00440429834641643,0.175633272973263,"Apoyada (positiva y modesta)",0.0967855239900032,0.934941866724565,0.939082481362021
+"Spearman",516,0.0830616966812645,-0.00343012530272327,0.168319990234587,"No apoyada (el intervalo incluye 0)",NA,NA,NA
+"S1 sin variabilidad nula en B",494,0.0923674618278299,0.00417953934511396,0.179129743013893,"Apoyada (positiva y modesta)",NA,NA,NA
+"Solo pruebas completas de A",334,0.0560070525667,-0.0516177230778812,0.162345827943416,"No apoyada (el intervalo incluye 0)",NA,NA,NA
+"Dentro de las escuelas",516,0.104034078248615,0.0167580348723548,0.189736786478924,"Apoyada (positiva y modesta)",NA,NA,NA
+"Sin UPMA",481,0.0589000925158813,-0.0306686981290125,0.147530468984062,"No apoyada (el intervalo incluye 0)",NA,NA,NA

@@ -1,0 +1,4 @@
+medida,valor,IC_inf,IC_sup
+sesgo_T0,-0.254,-0.321,-0.185
+sesgo_T1,-0.05,-0.118,0.018
+sesgo_T1_menos_T0,0.204,0.107,0.298

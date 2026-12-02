@@ -1,0 +1,8 @@
+dimension,celdas,aspirantes,QWK,QWK_IC95_inf,QWK_IC95_sup,exacto,adyacente,media_humano,media_modelo,DME,cumple_QWK_70,cumple_DME_15
+claridad,376,32,0.666,0.548,0.759,0.684,0.96,2.439,2.274,-0.206,False,False
+evidencia,223,32,0.673,0.572,0.756,0.538,0.937,2.197,1.852,-0.356,False,False
+supuestos,92,32,0.716,0.593,0.806,0.663,0.967,2.424,2.141,-0.33,True,False
+alternativas,123,32,0.696,0.572,0.792,0.577,0.935,2.0,1.789,-0.211,False,False
+razonamiento,526,32,0.714,0.627,0.78,0.548,0.975,1.97,1.907,-0.065,True,True
+metacognicion,183,32,0.668,0.552,0.745,0.492,0.967,1.978,1.94,-0.04,False,True
+todas,1523,32,0.702,0.62,0.767,0.582,0.961,2.15,1.998,-0.161,,

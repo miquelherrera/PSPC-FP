@@ -1,0 +1,5 @@
+cuartil_palabras,celdas,mediana_palabras,media_humano,media_modelo,diferencia
+Q1 (más cortas),797,21.0,1.28,0.68,-0.6
+Q2,768,42.0,1.88,1.4,-0.48
+Q3,768,69.0,2.37,2.07,-0.3
+Q4 (más largas),777,136.0,2.75,2.75,-0.01
