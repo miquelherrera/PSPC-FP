@@ -1,0 +1,3 @@
+"toma","analisis","regla","criterio","valor","resultado"
+"T1","Sin excluidos de C (R7)","DA1","MA6 admisible, dCFI >= .010 frente a MA1 y r < .85","admisible = TRUE; dCFI (cfi.robust) = 0.171; r máxima = 0.962","Las seis habilidades no se distinguen"
+"T1","Sin excluidos de C (R7)","DA2","ECV >= .60 y ω jerárquico >= .70","Schmid-Leiman (MAB6 inadmisible): ECV = 0.573; ωH = 0.750","No se acepta la unidimensionalidad esencial"

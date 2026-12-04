@@ -1,0 +1,4 @@
+"grupo","n","media","dt","minimo","maximo"
+"T1, todas las pruebas válidas",318,2.18421928186452,0.572117309045034,0.5,3
+"T1, sin los excluidos de C (R7)",216,2.03560106797213,0.553381886629939,0.5,2.94
+"T1, solo los excluidos de C (R7)",102,2.49894020540134,0.477682129585138,0.717391304347826,3
